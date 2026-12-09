@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191c22">
+  <title>GitBind</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Git<span>Bind</span></h1><p id="repo"></p></div>
+      <button id="refresh" type="button">Refresh</button>
+    </header>
+    <p id="message" role="status"></p>
+    <section id="review" hidden aria-labelledby="filename">
+      <div class="toolbar">
+        <h2 id="filename" tabindex="-1"></h2>
+        <button id="close" type="button">Close</button>
+      </div>
+      <button id="apply" type="button"></button>
+      <pre id="patch" tabindex="0" aria-label="File diff"></pre>
+    </section>
+    <section aria-labelledby="changes-label">
+      <h2 id="changes-label">Changes <span id="changes-count"></span></h2>
+      <ul id="changes"></ul>
+    </section>
+    <section aria-labelledby="staged-label">
+      <h2 id="staged-label">Staged changes <span id="staged-count"></span></h2>
+      <ul id="staged"></ul>
+    </section>
+  </main>
+</body>
+</html>
