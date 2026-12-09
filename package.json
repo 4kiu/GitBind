@@ -1,0 +1,11 @@
+{
+  "name": "gitbind",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node server.mjs --dev"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

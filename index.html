@@ -2,19 +2,56 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191c22">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
   <title>GitBind</title>
   <link rel="stylesheet" href="/style.css">
   <script defer src="/app.js"></script>
 </head>
 <body>
   <main>
-    <header>
-      <div><h1>Git<span>Bind</span></h1><p id="repo"></p></div>
-      <button id="refresh" type="button">Refresh</button>
+    <header class="panel-header">
+      <h1>Git<span>Bind</span> <span class="panel-label">Source control</span></h1>
+      <button id="refresh" type="button" aria-label="Refresh changes" title="Refresh changes">⟳</button>
     </header>
-    <p id="message" role="status"></p>
+    <p id="repo"></p>
+    <details id="repository-picker" hidden>
+      <summary>Switch repository</summary>
+      <form id="repository-form">
+        <label for="saved-repository">Saved repositories</label>
+        <div class="repository-controls">
+          <select id="saved-repository"></select>
+          <button type="submit">Open</button>
+        </div>
+      </form>
+      <form id="add-repository">
+        <label for="repository-folder">Folder on your PC</label>
+        <div class="repository-controls">
+          <input id="repository-folder" type="text" placeholder="C:\Projects\my-repo" required spellcheck="false" autocomplete="off">
+          <button type="submit">Save &amp; open</button>
+        </div>
+      </form>
+    </details>
+    <section id="sign-in" hidden aria-labelledby="pairing-title">
+      <h2 id="pairing-title">Connect this browser</h2>
+      <p id="pairing-help" role="status">For automatic access, open GitBind’s Tailscale address while signed in to Tailscale with the same account as your PC.</p>
+      <details id="paste-setup">
+        <summary>Paste a setup link instead</summary>
+        <form id="pairing-form">
+          <label for="access">Setup link</label>
+          <p>Copy a setup link from the GitBind terminal. This browser will remember the connection.</p>
+          <input id="access" name="access" type="password" autocomplete="off" required>
+          <button type="submit">Connect</button>
+        </form>
+      </details>
+    </section>
+    <p id="message" role="status" aria-atomic="true"></p>
+    <div id="source-control" hidden>
+    <form id="commit-form">
+      <label class="visually-hidden" for="commit-message">Commit message</label>
+      <textarea id="commit-message" rows="1" placeholder="Commit message" required></textarea>
+      <button id="commit" type="submit" aria-label="Commit staged changes" disabled><span aria-hidden="true">✓</span> Commit</button>
+    </form>
     <section id="review" hidden aria-labelledby="filename">
       <div class="toolbar">
         <h2 id="filename" tabindex="-1"></h2>
@@ -23,14 +60,23 @@
       <button id="apply" type="button"></button>
       <pre id="patch" tabindex="0" aria-label="File diff"></pre>
     </section>
-    <section aria-labelledby="changes-label">
-      <h2 id="changes-label">Changes <span id="changes-count"></span></h2>
-      <ul id="changes"></ul>
-    </section>
-    <section aria-labelledby="staged-label">
-      <h2 id="staged-label">Staged changes <span id="staged-count"></span></h2>
-      <ul id="staged"></ul>
-    </section>
+      <section class="change-card" aria-labelledby="staged-label">
+        <div class="card-heading">
+          <h2 id="staged-label"><button class="group-toggle" type="button" aria-expanded="true" aria-controls="staged">Staged Changes</button></h2>
+          <div class="row-actions" id="staged-actions"></div>
+          <span class="change-count" id="staged-count"></span>
+        </div>
+        <ul id="staged"></ul>
+      </section>
+      <section class="change-card" aria-labelledby="changes-label">
+        <div class="card-heading">
+          <h2 id="changes-label"><button class="group-toggle" type="button" aria-expanded="true" aria-controls="changes">Changes</button></h2>
+          <div class="row-actions" id="changes-actions"></div>
+          <span class="change-count" id="changes-count"></span>
+        </div>
+        <ul id="changes"></ul>
+      </section>
+    </div>
   </main>
 </body>
 </html>
